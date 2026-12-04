@@ -30,6 +30,9 @@ export class XoIntentDetails extends XoIntentEntry {
 
     @XoProperty(XoGraph)
     intentGraph: XoGraph;
+
+    @XoProperty(XoGraph)
+    stateDiagramGraph: XoGraph;
 }
 
 

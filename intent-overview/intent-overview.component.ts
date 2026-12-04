@@ -26,7 +26,8 @@ import { intentOverviewTranslations_deDE } from './locale/intent-overview-transl
 import { intentOverviewTranslations_enUS } from './locale/intent-overview-translations.en-US';
 import { XoIntentEntry, XoIntentEntryArray } from './xo/intent-entry.model';
 
-import { getIntentRuntimeContext } from '../intent/intent';
+import { of } from 'rxjs';
+import { getIntentRuntimeContext, getIntentTitle } from '../intent/intent';
 
 
 const WF_GET_INTENT_OVERVIEW = 'xmcp.processmonitor.intent.GetIntentOverview';
@@ -56,15 +57,25 @@ export class IntentOverviewComponent extends XcTabComponent<string> {
         this.dataSource.output = XoIntentEntryArray;
         this.dataSource.selectionModel.selectionChangeForUnchangedSelection = true;
         this.dataSource.selectionModel.activatedChange.subscribe(() => this.details());
+        this.dataSource.filterEnumsAsMultiselect.add('failed');
+        this.dataSource.filterEnumsAsMultiselect.add('finished');
+        this.dataSource.filterEnums.set('failed', of([
+            { value: 'true', name: signal('Failed') },
+            { value: 'false', name: signal('Running or Successful') }
+        ]));
+        this.dataSource.filterEnums.set('finished', of([
+            { value: 'true', name: signal('Finished') },
+            { value: 'false', name: signal('Running') }
+        ]));
         this.dataSource.refreshOnFilterChange = false;
 
         this.refresh();
     }
 
 
-    private openIntent(intentEntry: XoIntentEntry) {
+    openIntent(intentEntry: XoIntentEntry) {
         const item: XcTabBarItem<XoIntentEntry> = {
-            name: signal(this.i18nService.getTranslation('pmon.intent-overview.intent').value + ' ' + intentEntry.id),
+            name: signal(getIntentTitle(this.i18nService, intentEntry.id)),
             component: IntentDetailsComponent,
             closable: true,
             icon: XDSIconName.INFO,
