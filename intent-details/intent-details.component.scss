@@ -26,11 +26,16 @@
         padding: 0;
     }
 
+    .items-right {
+        gap: 4px;
+    }
 
     ::ng-deep f-flow {
 
         --primary-color: #fabb00;
 
+        --node-color: #ffffff;
+        --node-cancelled-color: #880000;
         --node-failed-color: #ff0000;
         --node-succeeded-color: #00ff00;
         --node-scheduling-color: #ffffff;
@@ -69,12 +74,13 @@
         }
 
         .f-node {
+            box-sizing: border-box;
             background: repeating-linear-gradient(
                 -45deg,
                 var(--node-background-color),
                 var(--node-background-color) 10px,
-                color-mix(in srgb, var(--node-background-color) 95%, var(--node-scheduling-color)) 10px,
-                color-mix(in srgb, var(--node-background-color) 95%, var(--node-scheduling-color)) 20px
+                color-mix(in srgb, var(--node-background-color) 95%, var(--node-color)) 10px,
+                color-mix(in srgb, var(--node-background-color) 95%, var(--node-color)) 20px
             );
             border: 1px solid var(--node-border-color);
             border-radius: 4px;
@@ -84,14 +90,18 @@
             align-items: center;
             gap: 8px;
 
+            &[order-status="None"] {
+                background: color-mix(in srgb, var(--node-color) 5%, var(--node-background-color));
+            }
+
             &[order-status="Cancelled"] {
-                border-color: color-mix(in srgb, var(--node-failed-color) 60%, #ffffff);
-                background: color-mix(in srgb, var(--node-scheduling-color) 5%, var(--node-background-color));
+                border-color: color-mix(in srgb, var(--node-cancelled-color) 70%, #ffffff);
+                background: color-mix(in srgb, var(--node-cancelled-color) 10%, var(--node-background-color));
             }
 
             &[order-status="Failed"] {
-                border-color: color-mix(in srgb, var(--node-failed-color) 60%, #ffffff);
-                background: color-mix(in srgb, var(--node-failed-color) 20%, var(--node-background-color));
+                border-color: color-mix(in srgb, var(--node-failed-color) 80%, #ffffff);
+                background: color-mix(in srgb, var(--node-failed-color) 25%, var(--node-background-color));
             }
 
             &[order-status="Succeeded"] {
@@ -138,7 +148,9 @@
             [fconnectioncontent] {
                 font-size: var(--connection-text-size);
                 background: $color-gray-0;
-                padding: 2px 8px;
+                line-height: 1.2;
+                padding: 0 2px;
+                border-radius: 4px;
                 white-space: pre;
             }
 

@@ -70,7 +70,7 @@ export class XoIntentEntry extends XoObject {
         DateTimeConverter.localTime = localFlagBackup;
 
         // set status
-        this.status = '';
+        this.status = 'Running';
         if (this.finished) {
             this.status = this.finished;
         }

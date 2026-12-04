@@ -24,11 +24,35 @@ export const intentDetailsTranslations_deDE: I18nTranslation[] = [
         value: 'Intent'
     },
     {
-        key: 'pmon.intent-details.header-status',
-        value: 'Status'
+        key: 'pmon.intent-details.header-graph',
+        value: 'Graph'
+    },
+    {
+        key: 'pmon.intent-details.button-root-intent',
+        value: 'Root-Intent'
+    },
+    {
+        key: 'pmon.intent-details.button-next-intent',
+        value: 'Nächsten Intent'
     },
     {
         key: 'pmon.intent-details.tooltip-refresh',
         value: 'Aktualisieren'
+    },
+    {
+        key: 'pmon.intent-details.tooltip-recenter',
+        value: 'Ansicht zentrieren'
+    },
+    {
+        key: 'pmon.intent-details.tooltip-relayout',
+        value: 'Graph ausrichten'
+    },
+    {
+        key: 'pmon.intent-details.tooltip-root-intent',
+        value: 'Root-Intent anzeigen'
+    },
+    {
+        key: 'pmon.intent-details.tooltip-next-intent',
+        value: 'Nächsten Intent anzeigen'
     }
 ];

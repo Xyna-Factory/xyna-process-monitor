@@ -18,6 +18,7 @@
 import { ApiService, RuntimeContext } from '@zeta/api';
 
 import { XoXynaProperty, XoXynaPropertyKey } from '@zeta/auth/xo/xyna-property.model';
+import { I18nService } from '@zeta/i18n';
 import { map, Observable, of, switchMap } from 'rxjs';
 
 
@@ -47,4 +48,9 @@ export function getIntentRuntimeContext(apiService: ApiService): Observable<Runt
         map(property => RuntimeContext.fromWorkspace(property.value))
     );
     return application.pipe(switchMap(rtc => rtc.av?.application ? of(rtc) : workspace));
+}
+
+
+export function getIntentTitle(i18nService: I18nService, intentId: string): string {
+    return i18nService.getTranslation('pmon.intent-overview.intent').value + ' ' + intentId;
 }
